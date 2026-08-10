@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import quoteIcon from "@/assets/icons/quote.png";
 import type { Testimonial } from "@/types/testimonials";
 import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
 import { withCloudinaryOptimization } from "@/utils/cloudinaryUtils";

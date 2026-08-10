@@ -5,10 +5,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import PackageCard from "./PackageCard";
 import MenuCard from "./MenuCard";
-import starIcon from "@/assets/icons/star.png";
 import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
 import ArrowIcon from "@/components/icons/ArrowIcon";
-import packagesIcon from "@/assets/icons/packages.png";
+import { StarIcon } from "@/components/icons/StarIcon";
 import type { Package } from "@/types/packages";
 
 interface PackageMainProps {
@@ -86,7 +85,7 @@ const PackageMain = ({ packages }: PackageMainProps) => {
       <div className="px-5 md:px-32 pt-6">
         {packages.length === 0 ? (
           <div className="flex w-full bg-cardBg justify-center items-center mt-9 md:mt-14 h-[50vh]">
-            <ImagePlaceholder icon={packagesIcon} title="No packages available" />
+            <ImagePlaceholder title="No packages available" />
           </div>
         ) : (
           <>
@@ -134,7 +133,7 @@ const PackageMain = ({ packages }: PackageMainProps) => {
             {activePackage && <PackageCard pkg={activePackage} />}
 
             <div className="flex justify-end items-center mt-12">
-              <img src={starIcon.src} alt="Star" className="h-3 w-3 mr-2" />
+              <StarIcon className="h-3 w-3 mr-2" />
               <p className="text-sm md:text-base text-mainText font-ubermove tracking-wide">
                 For custom quotes and add-ons{" "}
                 <Link

@@ -33,7 +33,7 @@ const SubfolderCard = ({ event, categorySlug }: SubfolderCardProps) => {
         <div className="absolute inset-0 flex items-center justify-center bg-colorSecondary z-10" />
       )}
 
-      {/* Gradient overlay — always visible at bottom, darkens on hover */}
+      {/* Gradient overlay - always visible at bottom, darkens on hover */}
       <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/70 via-black/10 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
 
       {/* Text info */}
@@ -45,7 +45,7 @@ const SubfolderCard = ({ event, categorySlug }: SubfolderCardProps) => {
           {event.name}
         </span>
 
-        {/* "View gallery" cue — slides up on hover */}
+        {/* "View gallery" cue - slides up on hover */}
         <span className="mt-3 inline-flex items-center gap-2 font-ubermove text-xs tracking-widest text-white/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
           View Gallery
           <ArrowIcon className="w-3 h-3" />

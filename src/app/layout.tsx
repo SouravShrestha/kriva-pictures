@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.krivapictures.com.au"),
   title: {
     default: "Kriva Pictures - Professional Photography ACT",
-    template: "%s | Kriva Pictures",
+    template: "%s - Kriva Pictures",
   },
   description:
     "Kriva Pictures - Professional photography services capturing life's most beautiful moments. Explore our portfolio of stunning visual storytelling.",

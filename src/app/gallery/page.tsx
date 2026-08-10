@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Browse our gallery of beautiful photography — maternity, newborn, baby milestones, family sessions, and special occasions.",
+    "Browse our gallery of beautiful photography - maternity, newborn, baby milestones, family sessions, and special occasions.",
 };
 
 export default async function GalleryPage() {

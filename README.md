@@ -4,11 +4,11 @@ A photography portfolio website showcasing creative visual storytelling through 
 
 ## Tech Stack
 
-- **Frontend** — Next.js 15, React 19
-- **Styling** — Tailwind CSS
-- **Media** — Cloudinary
-- **Hosting** — Cloudflare Pages, GitHub Pages
-- **CI/CD** — GitHub Actions
+- **Frontend** - Next.js 15, React 19
+- **Styling** - Tailwind CSS
+- **Media** - Cloudinary
+- **Hosting** - Cloudflare Pages, GitHub Pages
+- **CI/CD** - GitHub Actions
 
 ## Getting Started
 
@@ -50,9 +50,9 @@ The project supports multiple environments via `env-cmd`:
 
 CI/CD via GitHub Actions:
 
-- **Test** — Triggered on pushes to `main` and `f/**` feature branches
-- **QA** — Triggered on release creation
-- **Production** — Manual deployment using a specific release tag
+- **Test** - Triggered on pushes to `main` and `f/**` feature branches
+- **QA** - Triggered on release creation
+- **Production** - Manual deployment using a specific release tag
 
 ## License
 

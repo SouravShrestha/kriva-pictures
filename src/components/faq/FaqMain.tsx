@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { FaqCategory } from "@/types/faq";
 import ArrowIcon from "@/components/icons/ArrowIcon";
+import PlusIcon from "@/components/icons/PlusIcon";
 
 interface FaqMainProps {
   categories: FaqCategory[];
@@ -56,19 +57,9 @@ const FaqMain = ({ categories }: FaqMainProps) => {
                           {faq.question}
                         </h3>
                         <div className="flex-shrink-0">
-                          <svg
+                          <PlusIcon
                             className={`w-5 h-5 text-mainText transition-transform duration-300 ${isOpen ? "rotate-45" : "rotate-0"}`}
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M12 6v6m0 0v6m0-6h6m-6 0H6"
-                            />
-                          </svg>
+                          />
                         </div>
                       </button>
                       <div
