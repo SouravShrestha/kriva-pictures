@@ -75,24 +75,26 @@ const GalleryView = ({ event, images, categorySlug }: GalleryViewProps) => {
               columnsCountBreakPoints={{ 350: 1, 900: 2, 1400: 3, 1800: 4 }}
             >
               <Masonry gutter="12px">
-                {images.map((imgUrl, idx) => (
-                  <div
-                    key={idx}
-                    className="relative cursor-pointer group overflow-hidden"
-                    onClick={() => openLightbox(idx)}
-                  >
-                    <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-cardBg z-0 min-h-32 min-w-64">
-                      <ImagePlaceholder />
+                {images.map((imgUrl, idx) =>
+                  imgUrl ? (
+                    <div
+                      key={idx}
+                      className="relative cursor-pointer group overflow-hidden"
+                      onClick={() => openLightbox(idx)}
+                    >
+                      <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-cardBg z-0 min-h-32 min-w-64">
+                        <ImagePlaceholder />
+                      </div>
+                      <img
+                        src={withCloudinaryOptimization(imgUrl)}
+                        alt={`gallery-img-${idx}`}
+                        loading="lazy"
+                        className="relative z-10 transition-opacity duration-200 group-hover:opacity-85"
+                        style={{ width: "100%", display: "block" }}
+                      />
                     </div>
-                    <img
-                      src={withCloudinaryOptimization(imgUrl)}
-                      alt={`gallery-img-${idx}`}
-                      loading="lazy"
-                      className="relative z-10 transition-opacity duration-200 group-hover:opacity-85"
-                      style={{ width: "100%", display: "block" }}
-                    />
-                  </div>
-                ))}
+                  ) : null,
+                )}
               </Masonry>
             </ResponsiveMasonry>
           </div>
@@ -132,13 +134,15 @@ const GalleryView = ({ event, images, categorySlug }: GalleryViewProps) => {
           </button>
 
           {/* Image */}
-          <img
-            src={withCloudinaryOptimization(images[lightboxIndex])}
-            alt={`fullscreen-${lightboxIndex}`}
-            loading="eager"
-            className="max-h-[90vh] max-w-[90vw] object-contain shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          />
+          {images[lightboxIndex] && (
+            <img
+              src={withCloudinaryOptimization(images[lightboxIndex])}
+              alt={`fullscreen-${lightboxIndex}`}
+              loading="eager"
+              className="max-h-[90vh] max-w-[90vw] object-contain shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            />
+          )}
 
           {/* Next button */}
           <button

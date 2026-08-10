@@ -13,7 +13,7 @@ const PackageCard = ({ pkg }: PackageCardProps) => {
     <div className="w-full">
       <div className="bg-cardBg overflow-hidden rounded-md">
         <div className="relative">
-          <div className="absolute inset-0 z-10 flex items-center justify-center bg-mainBg">
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-cardBg">
             <ImagePlaceholder />
           </div>
           {pkg.image && (

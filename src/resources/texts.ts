@@ -66,8 +66,8 @@ const texts = {
   },
   footer: {
     bookSession: "Book your session today",
-    email: "krivapictures.au@gmail.com",
-    phone: "+61 9876452367",
+    email: "hello@krivapictures.com.au",
+    phone: "+61 452 322 630",
     address: ["16 Arrietta Cl", "Charnwood ACT 2615, Australia"],
     facebook: "https://www.facebook.com/profile.php?id=61576409733973",
     instagram: "https://www.instagram.com/kriva_pictures",

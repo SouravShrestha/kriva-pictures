@@ -103,7 +103,7 @@ const SectionThree = ({ testimonials, imageUrl }: SectionThreeProps) => {
                   alt="testimonial event"
                   className="w-full md:w-[360px] md:min-w-[360px] object-cover object-center h-[360px] md:h-[360px] z-20 relative md:rounded-r-md rounded-b-md"
                 />
-                <div className="absolute w-full md:w-[360px] md:min-w-[360px] object-cover object-center h-[360px] md:h-[360px] top-0 z-10 bg-colorSecondary md:rounded-r-md rounded-b-md">
+                <div className="absolute w-full md:w-[360px] md:min-w-[360px] object-cover object-center h-[360px] md:h-[360px] top-0 z-10 bg-cardBg md:rounded-r-md rounded-b-md">
                   <ImagePlaceholder />
                 </div>
               </div>

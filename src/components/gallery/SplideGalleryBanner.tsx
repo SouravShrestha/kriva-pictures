@@ -48,8 +48,8 @@ const SplideGalleryBanner = ({ images }: SplideGalleryBannerProps) => {
 
   if (images.length === 0) {
     return (
-      <div className="w-full h-[32rem] border-borderColor border-b-0 flex items-center justify-center bg-colorSecondary">
-        <ImagePlaceholder title="loading gallery" />
+      <div className="w-full h-[32rem] border-borderColor border-b-0 flex items-center justify-center bg-cardBg">
+        <ImagePlaceholder />
       </div>
     );
   }
@@ -63,7 +63,7 @@ const SplideGalleryBanner = ({ images }: SplideGalleryBannerProps) => {
               img ? (
                 <li className="splide__slide" key={idx}>
                   <div className="relative">
-                    <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-colorSecondary">
+                    <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-cardBg">
                       <ImagePlaceholder />
                     </div>
                     <img

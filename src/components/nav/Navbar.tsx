@@ -159,15 +159,16 @@ const Navbar = ({ navImageUrl }: NavbarProps) => {
               <Link
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className={`block py-3 cursor-pointer transition-colors ${
+                className={`inline-block pt-3 cursor-pointer transition-colors ${
                   (
                     link.href === "/"
                       ? pathname === "/"
                       : pathname.startsWith(link.href)
                   )
-                    ? "text-mainText"
-                    : "hover:text-mainText"
+                    ? "border-b border-borderColor"
+                    : "hover:border-b border-borderColor"
                 }`}
+                style={{ paddingBottom: "4px" }}
               >
                 {link.label}
               </Link>

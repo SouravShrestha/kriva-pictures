@@ -23,7 +23,7 @@ const FaqMain = ({ categories }: FaqMainProps) => {
           <p className="text-sm md:text-base font-ubermove tracking-widest uppercase mb-8">
             What you need to know
           </p>
-          <h1 className="text-3xl md:text-5xl font-ubermove tracking-wide">
+          <h1 className="text-3xl md:text-5xl font-ubermove tracking-wide px-4">
             Frequently Asked Questions
           </h1>
         </div>

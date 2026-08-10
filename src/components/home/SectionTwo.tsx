@@ -20,16 +20,19 @@ const SectionTwo = ({ images }: SectionTwoProps) => {
             className="flex flex-col items-center px-8 py-10 flex-1"
           >
             <div className="relative h-48 w-full md:w-64 max-w-80 rounded-md mb-8">
-              <Image
-                src={withCloudinaryOptimization(images[i] ?? "")}
-                alt={s.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 256px"
-                className="object-cover z-10 rounded-md max-w-96 self-end"
-              />
-              <div className="w-full h-full bg-cardBg absolute top-0 rounded-md">
-                <ImagePlaceholder />
-              </div>
+              {images[i] ? (
+                <Image
+                  src={withCloudinaryOptimization(images[i])}
+                  alt={s.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 256px"
+                  className="object-cover z-10 rounded-md max-w-96 self-end"
+                />
+              ) : (
+                <div className="w-full h-full bg-cardBg absolute top-0 rounded-md">
+                  <ImagePlaceholder />
+                </div>
+              )}
             </div>
             <h2 className="font-ubermove text-lg mb-6 text-center">{s.title}</h2>
             <p className="font-almarai leading-7 text-base text-justify text-mainText max-w-xs">

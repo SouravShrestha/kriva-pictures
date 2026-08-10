@@ -27,7 +27,7 @@ const SectionOneCarousel = ({ images }: SectionOneCarouselProps) => {
 
   if (validImages.length === 0) {
     return (
-      <div className="w-full h-[90%] bg-colorSecondary flex items-center justify-center">
+      <div className="w-full h-[90%] bg-cardBg flex items-center justify-center">
         <ImagePlaceholder />
       </div>
     );
@@ -70,7 +70,7 @@ const SectionOneCarousel = ({ images }: SectionOneCarouselProps) => {
                 loading={idx === 0 ? "eager" : "lazy"}
                 className="carousel-slide-img transition-all duration-2000 h-full w-auto object-contain relative z-10"
               />
-              <div className="h-full w-full absolute top-0 bg-colorSecondary">
+              <div className="h-full w-full absolute top-0 bg-cardBg">
                 <ImagePlaceholder />
               </div>
               <div className="carousel-inactive-overlay absolute inset-0 z-20 pointer-events-none" />

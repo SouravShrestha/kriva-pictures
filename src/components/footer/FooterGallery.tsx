@@ -12,7 +12,7 @@ interface FooterGalleryProps {
 const FooterGallery = ({ images }: FooterGalleryProps) => {
   if (images.length === 0) {
     return (
-      <div className="flex items-center justify-center w-full h-44 md:h-72 bg-colorSecondary">
+      <div className="flex items-center justify-center w-full h-44 md:h-72 bg-cardBg">
         <ImagePlaceholder />
       </div>
     );
@@ -69,7 +69,7 @@ const FooterGallery = ({ images }: FooterGalleryProps) => {
                   loading="lazy"
                   className="object-cover object-center h-44 w-44 md:h-72 md:w-72 relative z-10"
                 />
-                <div className="h-44 w-44 md:h-72 md:w-72 absolute top-0 bg-colorSecondary">
+                <div className="h-44 w-44 md:h-72 md:w-72 absolute top-0 bg-cardBg">
                   <ImagePlaceholder />
                 </div>
               </div>
