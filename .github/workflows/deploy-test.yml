@@ -37,7 +37,7 @@ jobs:
         run: |
           printf '{\n  "CLOUDINARY_CLOUD_NAME": "%s",\n  "CLOUDINARY_API_KEY": "%s",\n  "CLOUDINARY_API_SECRET": "%s",\n "CLOUDINARY_ROOT_FOLDER": "%s",\n  "TELEGRAM_BOT_TOKEN": "%s",\n  "TELEGRAM_CHAT_ID": "%s"\n}' \
             "$CLOUDINARY_CLOUD_NAME" "$CLOUDINARY_API_KEY" "$CLOUDINARY_API_SECRET" \
-            "$TELEGRAM_BOT_TOKEN" "$TELEGRAM_CHAT_ID" | npx wrangler secret bulk --env test
+            "$CLOUDINARY_ROOT_FOLDER" "$TELEGRAM_BOT_TOKEN" "$TELEGRAM_CHAT_ID" | npx wrangler secret bulk --env test
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
