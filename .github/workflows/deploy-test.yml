@@ -28,13 +28,14 @@ jobs:
           echo "CLOUDINARY_ROOT_FOLDER=test" >> .env.test
           echo "TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }}" >> .env.test
           echo "TELEGRAM_CHAT_ID=${{ secrets.TELEGRAM_CHAT_ID }}" >> .env.test
+          echo "CLOUDINARY_ROOT_FOLDER=${{ secrets.CLOUDINARY_ROOT_FOLDER }}" >> .env.test
 
       - run: npm install
       - run: npm run build:test
 
       - name: Upload secrets to Worker
         run: |
-          printf '{\n  "CLOUDINARY_CLOUD_NAME": "%s",\n  "CLOUDINARY_API_KEY": "%s",\n  "CLOUDINARY_API_SECRET": "%s",\n  "TELEGRAM_BOT_TOKEN": "%s",\n  "TELEGRAM_CHAT_ID": "%s"\n}' \
+          printf '{\n  "CLOUDINARY_CLOUD_NAME": "%s",\n  "CLOUDINARY_API_KEY": "%s",\n  "CLOUDINARY_API_SECRET": "%s",\n "CLOUDINARY_ROOT_FOLDER": "%s",\n  "TELEGRAM_BOT_TOKEN": "%s",\n  "TELEGRAM_CHAT_ID": "%s"\n}' \
             "$CLOUDINARY_CLOUD_NAME" "$CLOUDINARY_API_KEY" "$CLOUDINARY_API_SECRET" \
             "$TELEGRAM_BOT_TOKEN" "$TELEGRAM_CHAT_ID" | npx wrangler secret bulk --env test
         env:
@@ -45,6 +46,7 @@ jobs:
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLOUDINARY_ROOT_FOLDER: ${{ secrets.CLOUDINARY_ROOT_FOLDER }}
 
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
