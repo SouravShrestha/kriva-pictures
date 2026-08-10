@@ -4,12 +4,12 @@ import texts from "@/resources/texts";
 
 const MovingTextBanner = () => (
   <div
-    className="border-t border-b border-borderColor overflow-hidden relative"
+    className="overflow-hidden relative"
     style={{ height: "48px" }}
   >
     <Marquee
       gradient={false}
-      speed={40}
+      speed={20}
       pauseOnHover={false}
       className="flex items-center h-full"
     >
@@ -20,8 +20,7 @@ const MovingTextBanner = () => (
           ...texts.movingTextBanner.textItems,
         ].map((item, idx) => (
           <Fragment key={idx}>
-            <span className="mx-8 text-sm font-ttjenevers tracking-wide">{item}</span>
-            <span className="text-xl mb-1.5">&bull;</span>
+            <span className="mx-8 md:mx-10 text-sm font-ubermove tracking-wide">{item}</span>
           </Fragment>
         ))}
       </div>

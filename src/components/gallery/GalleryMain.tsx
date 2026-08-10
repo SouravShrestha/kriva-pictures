@@ -1,42 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { GalleryCategory } from "@/types/gallery";
 import SubfolderCard from "./SubfolderCard";
 
 interface GalleryMainProps {
   categories: GalleryCategory[];
+  initialCategorySlug?: string;
 }
 
-const GalleryMain = ({ categories }: GalleryMainProps) => {
-  const [activeTab, setActiveTab] = useState<string>(categories[0]?.slug ?? "");
+const GalleryMain = ({ categories, initialCategorySlug }: GalleryMainProps) => {
+  const [activeTab, setActiveTab] = useState<string>(
+    initialCategorySlug ?? categories[0]?.slug ?? ""
+  );
+  const tabsRef = useRef<HTMLDivElement>(null);
 
   const activeCategory = categories.find((c) => c.slug === activeTab);
   const subfolders = activeCategory?.events ?? [];
+
+  const handleTabClick = (slug: string) => {
+    setActiveTab(slug);
+    if (tabsRef.current) {
+      const top =
+        tabsRef.current.getBoundingClientRect().top + window.scrollY + 10;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
 
   return (
     <div className="min-h-screen bg-mainBg">
       {/* ── Category Tab Bar ── */}
       {categories.length > 0 && (
-        <div className="px-6 md:px-16 pt-14 pb-10">
+        <div ref={tabsRef} className="px-6 md:px-16 pt-12 pb-10">
           {/* Eyebrow label */}
-          <p className="font-almarai text-xs tracking-[0.25em] uppercase text-mainText mb-6 text-center">
+          <p className="font-ubermove text-xs tracking-widest uppercase text-secondaryText mb-6 text-center">
             Browse by collection
           </p>
 
           {/* Tabs */}
           <div className="flex justify-center gap-3 flex-wrap">
             {categories.map((tab) => {
-              const isActive = activeTab === tab.name;
+              const isActive = activeTab === tab.slug;
               return (
                 <button
                   key={tab.slug}
-                  onClick={() => setActiveTab(tab.slug)}
+                  onClick={() => handleTabClick(tab.slug)}
                   title={tab.name}
-                  className={`relative px-7 py-2.5 font-barlow text-sm tracking-[0.15em] uppercase transition-all duration-300 border ${
+                  className={`relative px-6 py-2.5 rounded-full border-[1.5px] font-ubermove text-sm tracking-wide font-bold transition-all duration-300 ${
                     isActive
-                      ? "bg-mainText text-mainBg border-mainText"
-                      : "bg-transparent text-mainText border-mainText/40 hover:border-mainText hover:text-mainText"
+                      ? "bg-btnBg text-btnText border-btnBg"
+                      : "bg-cardBg text-mainText border-borderLight hover:border-borderColor"
                   }`}
                 >
                   {tab.name.charAt(0).toUpperCase() +
@@ -45,17 +58,14 @@ const GalleryMain = ({ categories }: GalleryMainProps) => {
               );
             })}
           </div>
-
-          {/* Thin divider */}
-          <div className="mt-10 h-px bg-mainText/10" />
         </div>
       )}
 
       {/* ── Event Grid ── */}
-      <div className="px-6 md:px-12 lg:px-16 pb-24">
+      <div className="px-6 md:px-12 lg:px-16 pb-24 mt-8">
         {subfolders.length === 0 ? (
           <div className="flex items-center justify-center py-32">
-            <p className="font-almarai text-mainText/50 tracking-wide">
+            <p className="font-ubermove text-secondaryText tracking-wide">
               No sessions in this collection yet.
             </p>
           </div>

@@ -6,7 +6,7 @@ interface ContactFormProps {
 }
 
 const ContactForm = ({ initialMessage }: ContactFormProps) => (
-  <Suspense fallback={<div className="h-64 flex items-center justify-center"><span className="font-almarai text-sm">Loading form...</span></div>}>
+  <Suspense fallback={<div className="h-64 flex items-center justify-center"><span className="font-ubermove text-sm">Loading form...</span></div>}>
     <ContactFormInner initialMessage={initialMessage} />
   </Suspense>
 );

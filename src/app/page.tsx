@@ -1,6 +1,4 @@
-import bannerService from "@/api/banner/bannerService";
 import imagesService from "@/api/images/imagesService";
-import SplideBanner from "@/components/home/SplideBanner";
 import SectionOne from "@/components/home/SectionOne";
 import SectionTwo from "@/components/home/SectionTwo";
 import SectionThree from "@/components/home/SectionThree";
@@ -13,7 +11,7 @@ import type { Testimonial } from "@/types/testimonials";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Kriva Pictures | Professional Photography",
+  title: "Kriva Pictures - Professional Photography ACT",
   description:
     "Welcome to Kriva Pictures. We capture your most special celebrations and moments beautifully.",
 };
@@ -22,8 +20,9 @@ export default async function HomePage() {
   const tags = sectionImageTags.sectionImages;
 
   const [
-    bannerImages,
     section1a,
+    section1b,
+    section1c,
     section2a,
     section2b,
     section2c,
@@ -32,8 +31,9 @@ export default async function HomePage() {
     section4b,
     slideNav,
   ] = await Promise.all([
-    bannerService.fetchImageUrls("kp-main-banner"),
     imagesService.getFirstImageByTag(tags.section1a),
+    imagesService.getFirstImageByTag(tags.section1b),
+    imagesService.getFirstImageByTag(tags.section1c),
     imagesService.getFirstImageByTag(tags.section2a),
     imagesService.getFirstImageByTag(tags.section2b),
     imagesService.getFirstImageByTag(tags.section2c),
@@ -49,18 +49,15 @@ export default async function HomePage() {
   const testimonials = testimonialsData as Testimonial[];
 
   return (
-    <>
-      <div className="bg-mainBg text-mainText md:min-h-screen relative flex flex-col">
-        <SplideBanner images={bannerImages} />
-        <Navbar navImageUrl={slideNav} />
-      </div>
+    <div className="">
+      <Navbar navImageUrl={slideNav} />
       <div className="bg-mainBg text-mainText relative flex flex-col">
-        <SectionOne imageUrl={section1a} />
+        <SectionOne images={[section1a, section1b, section1c]} />
         <MovingTextBanner />
         <SectionTwo images={section2Images} />
         <SectionThree testimonials={testimonials} imageUrl={section3a} />
         <SectionFour imageUrl4a={section4a} imageUrl4b={section4b} />
       </div>
-    </>
+    </div>
   );
 }

@@ -9,7 +9,7 @@ const bannerService: IBannerService = {
     try {
       do {
         const result = await cloudinaryClient.search({
-          expression: `folder:"${folderName}"`,
+          expression: `folder:"${cloudinaryClient.withRootFolder(folderName)}"`,
           max_results: 100,
           next_cursor: nextCursor,
         });

@@ -1,8 +1,10 @@
 /** @type {Record<string, string>} */
 module.exports = {
-  mainBg: '#F6F2EC',
+  mainBg: '#ffffff',
   borderColor: '#333333',
-  mainText: '#333333',
+  mainText: '#0e0e0e',
   colorSecondary: '#ede7df',
   colorSecondaryDark: '#d4cec8',
+  input: "#fcfaf8",
+  cardBg: "#f7f5f2"
 };

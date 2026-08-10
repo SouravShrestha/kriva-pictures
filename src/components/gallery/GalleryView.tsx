@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { formatEventDate } from "@/utils/dateUtils";
 import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
-import ArrowIcon from "@/components/shared/ArrowIcon";
+import ArrowIcon from "@/components/icons/ArrowIcon";
 import { withCloudinaryOptimization } from "@/utils/cloudinaryUtils";
 import type { GalleryEvent } from "@/types/gallery";
+import GalleryHeader from "./GalleryHeader";
+import { CrossIcon } from "../icons/CrossIcon";
 
 interface GalleryViewProps {
   event: GalleryEvent;
@@ -55,58 +56,46 @@ const GalleryView = ({ event, images, categorySlug }: GalleryViewProps) => {
   return (
     <>
       <div className="flex flex-col min-h-screen bg-mainBg pb-16">
-        <div className="flex flex-col md:flex-row items-center justify-between md:px-8 md:py-6 md:min-h-64">
-          <Link
-            href={`/gallery`}
-            className="flex items-center gap-2 md:border-r pr-20 border-borderColor hover:underline py-10 cursor-pointer"
-          >
-            <ArrowIcon className="w-8 h-4 rotate-180" />
-            <span className="font-ttjenevers text-base tracking-wide ml-4 uppercase">
-              Back to gallery
-            </span>
-          </Link>
-          <div className="flex-1 flex flex-col items-center md:py-8 mt-4 px-8">
-            <span className="font-meysha font-medium text-4xl md:text-5xl text-center">
-              {event.name}
-            </span>
-            <span className="text-base mt-4 font-almarai tracking-wide mb-10">
-              {eventDateStr}
-            </span>
-          </div>
-          <div className="w-40" />
-        </div>
+        <GalleryHeader
+          backHref={`/gallery/${categorySlug}`}
+          backLabel="Back to gallery"
+          title={event.name}
+          subtitle={eventDateStr}
+        />
 
         {images.length === 0 ? (
           <div className="flex justify-center items-center py-20 h-[40vh]">
-            <p className="font-almarai text-mainText">
+            <p className="font-ubermove text-secondaryText tracking-wide">
               No images available for this event yet.
             </p>
           </div>
         ) : (
-          <ResponsiveMasonry
-            columnsCountBreakPoints={{ 350: 1, 900: 2, 1400: 3, 1800: 4 }}
-          >
-            <Masonry gutter="8px">
-              {images.map((imgUrl, idx) => (
-                <div
-                  key={idx}
-                  className="relative cursor-pointer group"
-                  onClick={() => openLightbox(idx)}
-                >
-                  <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-colorSecondary z-0 min-h-32 min-w-64">
-                    <ImagePlaceholder />
+          <div className="px-6 md:px-12 lg:px-16 pt-12">
+            <ResponsiveMasonry
+              columnsCountBreakPoints={{ 350: 1, 900: 2, 1400: 3, 1800: 4 }}
+            >
+              <Masonry gutter="12px">
+                {images.map((imgUrl, idx) => (
+                  <div
+                    key={idx}
+                    className="relative cursor-pointer group overflow-hidden"
+                    onClick={() => openLightbox(idx)}
+                  >
+                    <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-cardBg z-0 min-h-32 min-w-64">
+                      <ImagePlaceholder />
+                    </div>
+                    <img
+                      src={withCloudinaryOptimization(imgUrl)}
+                      alt={`gallery-img-${idx}`}
+                      loading="lazy"
+                      className="relative z-10 transition-opacity duration-200 group-hover:opacity-85"
+                      style={{ width: "100%", display: "block" }}
+                    />
                   </div>
-                  <img
-                    src={withCloudinaryOptimization(imgUrl)}
-                    alt={`gallery-img-${idx}`}
-                    loading="lazy"
-                    className="relative z-10 transition-opacity duration-200 group-hover:opacity-85"
-                    style={{ width: "100%", display: "block" }}
-                  />
-                </div>
-              ))}
-            </Masonry>
-          </ResponsiveMasonry>
+                ))}
+              </Masonry>
+            </ResponsiveMasonry>
+          </div>
         )}
       </div>
 
@@ -122,12 +111,12 @@ const GalleryView = ({ event, images, categorySlug }: GalleryViewProps) => {
             className="absolute top-5 right-6 text-white text-4xl leading-none hover:opacity-70 transition-opacity z-10"
             aria-label="Close"
           >
-            &times;
+            <CrossIcon color="#ffffff" width={24} height={24} />
           </button>
 
           {/* Counter */}
-          <span className="absolute bottom-1 left-1/2 -translate-x-1/2 text-white/60 text-sm font-almarai tracking-widest">
-            {lightboxIndex + 1} / {images.length}
+          <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 text-white/60 text-sm font-ubermove tracking-widest">
+            {lightboxIndex + 1} of {images.length}
           </span>
 
           {/* Prev button */}

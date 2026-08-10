@@ -17,7 +17,7 @@ const fetchFolderResources = cache(async (folderPath: string): Promise<FolderRes
 
   do {
     const result = await cloudinaryClient.search({
-      expression: `folder="${folderPath}"`,
+      expression: `folder="${cloudinaryClient.withRootFolder(folderPath)}"`,
       sort_by: [{ key: "public_id", direction: "asc" }],
       max_results: 500,
       next_cursor: nextCursor,

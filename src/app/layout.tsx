@@ -2,16 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 import NextTopLoader from "nextjs-toploader";
 import Footer from "@/components/footer/Footer";
+import ThemeProvider from "@/components/ThemeProvider";
 import bannerService from "@/api/banner/bannerService";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.krivapictures.com.au"),
   title: {
-    default: "Kriva Pictures | Professional Photography",
+    default: "Kriva Pictures - Professional Photography ACT",
     template: "%s | Kriva Pictures",
   },
   description:
-    "Kriva Pictures — Professional photography services capturing life's most beautiful moments. Explore our portfolio of stunning visual storytelling.",
+    "Kriva Pictures - Professional photography services capturing life's most beautiful moments. Explore our portfolio of stunning visual storytelling.",
   keywords: [
     "Kriva Pictures",
     "photography",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Kriva Pictures" }],
   openGraph: {
-    title: "Kriva Pictures | Professional Photography",
+    title: "Kriva Pictures - Professional Photography ACT",
     description:
       "Professional photography services capturing life's most beautiful moments.",
     type: "website",
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kriva Pictures | Professional Photography",
+    title: "Kriva Pictures - Professional Photography ACT",
     description:
       "Professional photography services capturing life's most beautiful moments.",
     images: ["/logo512.png"],
@@ -47,21 +48,23 @@ export default async function RootLayout({
   const footerImages = await bannerService.fetchImageUrls("kp-footer-banner");
 
   return (
-    <html lang="en">
-      <body className="bg-mainBg min-h-screen">
-        <NextTopLoader
-          color="#a855f7"
-          initialPosition={0.08}
-          crawlSpeed={200}
-          height={3}
-          crawl
-          showSpinner={false}
-          easing="ease"
-          speed={200}
-          shadow="0 0 10px #a855f7,0 0 5px #ec4899"
-        />
-        {children}
-        <Footer footerImages={footerImages} />
+    <html lang="en" suppressHydrationWarning>
+      <body className="bg-mainBg min-h-screen text-mainText">
+        <ThemeProvider>
+          <NextTopLoader
+            color="var(--color-mainText)"
+            initialPosition={0.08}
+            crawlSpeed={200}
+            height={3}
+            crawl
+            showSpinner={false}
+            easing="ease"
+            speed={200}
+            shadow={false}
+          />
+          {children}
+          <Footer footerImages={footerImages} />
+        </ThemeProvider>
       </body>
     </html>
   );

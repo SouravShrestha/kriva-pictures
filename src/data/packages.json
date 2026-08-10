@@ -9,9 +9,9 @@
         "icon": "images",
         "text": "20 professionally edited high-quality images"
       },
-      { "icon": "gallery", "text": "All good JPEG images included" },
+      { "icon": "portrait", "text": "All good JPEG images included" },
       { "icon": "outfit", "text": "Access to 3 designer maternity gowns" },
-      { "icon": "outfit", "text": "Option to include 1 personal outfit" }
+      { "icon": "props", "text": "Option to include 1 personal outfit" }
     ],
     "price_aud": 400,
     "image": "https://res.cloudinary.com/dxzbodm5m/image/upload/v1758367191/539941472_122135289944880324_4233184558242852806_n_x61xpy.jpg"
@@ -29,7 +29,7 @@
         "icon": "images",
         "text": "20 professionally edited high-quality images"
       },
-      { "icon": "gallery", "text": "All good JPEG images included" }
+      { "icon": "portrait", "text": "All good JPEG images included" }
     ],
     "price_aud": 450,
     "image": "https://res.cloudinary.com/dxzbodm5m/image/upload/v1758367189/cover_milchc.jpg"
@@ -41,8 +41,8 @@
     "includes": [
       { "icon": "combo", "text": "Includes both maternity & newborn sessions" },
       { "icon": "images", "text": "40 professionally edited images (20 + 20)" },
-      { "icon": "gallery", "text": "All good JPEG images included" },
-      { "icon": "priority", "text": "Priority booking & scheduling" }
+      { "icon": "portrait", "text": "All good JPEG images included" },
+      { "icon": "safety", "text": "Priority booking & scheduling" }
     ],
     "price_aud": 750,
     "tag": "Best Value",

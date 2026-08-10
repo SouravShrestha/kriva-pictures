@@ -46,6 +46,16 @@ async function search(options: SearchOptions): Promise<SearchResult> {
   return response.json() as Promise<SearchResult>;
 }
 
-const cloudinaryClient = { search };
+/**
+ * Prefixes a Cloudinary folder path with the configured root folder
+ * (e.g. "test", "qa"), if any. Use this when building `folder`/`asset_folder`
+ * search expressions so the same code works across environments regardless
+ * of whether assets are nested under a root folder.
+ */
+function withRootFolder(folderPath: string): string {
+  return env.cloudinaryRootFolder ? `${env.cloudinaryRootFolder}/${folderPath}` : folderPath;
+}
+
+const cloudinaryClient = { search, withRootFolder };
 
 export default cloudinaryClient;

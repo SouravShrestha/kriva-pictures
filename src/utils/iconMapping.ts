@@ -1,32 +1,34 @@
-import clockIcon from "@/assets/icons/clock.png";
-import cameraIcon from "@/assets/icons/camera.png";
-import clicksIcon from "@/assets/icons/clicks.png";
-import driveIcon from "@/assets/icons/drive.png";
-import outfitIcon from "@/assets/icons/outfit.png";
-import propsIcon from "@/assets/icons/props.png";
-import peopleIcon from "@/assets/icons/people.png";
-import safetyIcon from "@/assets/icons/safety.png";
-import cakeIcon from "@/assets/icons/cake.png";
-import portraitIcon from "@/assets/icons/portrait.png";
-import pictureIcon from "@/assets/icons/picture.png";
-import { StaticImageData } from "next/image";
+import type { SVGProps } from "react";
+import { ClockIcon } from "@/components/icons/ClockIcon";
+import { CameraIcon } from "@/components/icons/CameraIcon";
+import { ClicksIcon } from "@/components/icons/ClicksIcon";
+import { DriveIcon } from "@/components/icons/DriveIcon";
+import { OutfitIcon } from "@/components/icons/OutfitIcon";
+import { PropsIcon } from "@/components/icons/PropsIcon";
+import { PeopleIcon } from "@/components/icons/PeopleIcon";
+import { SafetyIcon } from "@/components/icons/SafetyIcon";
+import { CakeIcon } from "@/components/icons/CakeIcon";
+import { PortraitIcon } from "@/components/icons/PortraitIcon";
+import { PictureIcon } from "@/components/icons/PictureIcon";
 
-const iconMapping: Record<string, StaticImageData> = {
-  time: clockIcon,
-  camera: cameraIcon,
-  clicks: clicksIcon,
-  images: pictureIcon,
-  drive: driveIcon,
-  outfit: outfitIcon,
-  props: propsIcon,
-  people: peopleIcon,
-  safety: safetyIcon,
-  cake: cakeIcon,
-  portrait: portraitIcon,
+export type IconComponent = (props: SVGProps<SVGSVGElement> & { color?: string }) => React.JSX.Element;
+
+const iconMapping: Record<string, IconComponent> = {
+  time: ClockIcon,
+  camera: CameraIcon,
+  clicks: ClicksIcon,
+  images: PictureIcon,
+  drive: DriveIcon,
+  outfit: OutfitIcon,
+  props: PropsIcon,
+  people: PeopleIcon,
+  safety: SafetyIcon,
+  cake: CakeIcon,
+  portrait: PortraitIcon,
 };
 
-export function getIcon(iconName: string): StaticImageData {
-  return iconMapping[iconName] ?? clockIcon;
+export function getIcon(iconName: string): IconComponent {
+  return iconMapping[iconName] ?? ClockIcon;
 }
 
 export function getAvailableIcons(): string[] {

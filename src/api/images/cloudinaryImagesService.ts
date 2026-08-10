@@ -11,7 +11,7 @@ const fetchAllSectionResources = cache(
 
     do {
       const result = await cloudinaryClient.search({
-        expression: `folder="${FOLDER}"`,
+        expression: `folder="${cloudinaryClient.withRootFolder(FOLDER)}"`,
         sort_by: [{ key: "public_id", direction: "asc" }],
         max_results: 500,
         next_cursor: nextCursor,
@@ -33,8 +33,15 @@ const fetchAllSectionResources = cache(
 const cloudinaryImagesService: IImagesService = {
   async getImagesByTag(tag: string): Promise<string[]> {
     const resources = await fetchAllSectionResources();
+    // The search is already scoped to FOLDER, so match against the
+    // filename portion only. Cloudinary's `public_id` doesn't always
+    // include the folder prefix (depends on asset_folder vs public_id
+    // decoupling), so we can't rely on `${FOLDER}/${tag}` as a prefix.
     return resources
-      .filter((r) => r.publicId.startsWith(`${FOLDER}/${tag}`))
+      .filter((r) => {
+        const filename = r.publicId.split("/").pop() ?? r.publicId;
+        return filename.startsWith(tag);
+      })
       .map((r) => r.secureUrl);
   },
 

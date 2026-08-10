@@ -1,6 +1,8 @@
 import Navbar from "@/components/nav/Navbar";
+import bannerService from "@/api/banner/bannerService";
 import galleryService from "@/api/gallery/galleryService";
-import CategoryView from "@/components/gallery/CategoryView";
+import SplideGalleryBanner from "@/components/gallery/SplideGalleryBanner";
+import GalleryMain from "@/components/gallery/GalleryMain";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
@@ -23,14 +25,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CategoryPage({ params }: Props) {
   const { category: categorySlug } = await params;
-  const category = await galleryService.resolveCategoryBySlug(categorySlug);
+
+  const [bannerImages, category, categories] = await Promise.all([
+    bannerService.fetchImageUrls("kp-gallery-banner"),
+    galleryService.resolveCategoryBySlug(categorySlug),
+    galleryService.resolveCategories(),
+  ]);
 
   if (!category) notFound();
 
   return (
     <>
       <Navbar />
-      <CategoryView category={category} categorySlug={categorySlug} />
+      <div className="min-h-screen flex flex-col">
+        <div className="w-full relative">
+          <SplideGalleryBanner images={bannerImages} />
+        </div>
+        <GalleryMain categories={categories} initialCategorySlug={categorySlug} />
+      </div>
     </>
   );
 }

@@ -1,4 +1,4 @@
-import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
+import { getPackageIcon } from "@/utils/packageIconMapping";
 import type { Package } from "@/types/packages";
 
 interface MenuCardProps {
@@ -8,29 +8,30 @@ interface MenuCardProps {
 }
 
 const MenuCard = ({ pkg, isActive, onClick }: MenuCardProps) => {
+  const { icon: Icon, className: iconClassName } = getPackageIcon(pkg.id);
+
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
-      className={`relative h-32 sm:h-28 md:h-36 cursor-pointer transition-all duration-300 overflow-hidden border-1.5 p-1 ${
-        isActive ? "border-borderColor transform scale-105" : "border-transparent"
+      className={`flex items-center gap-1 md:gap-2 rounded-full border-[1.5px] pl-2 pr-4 py-1.5 md:py-1.5 transition-all duration-300 cursor-pointer ${
+        isActive
+          ? "bg-btnBg border-btnBg text-btnText"
+          : "bg-cardBg border-borderLight text-mainText hover:border-borderColor"
       }`}
     >
-      <div className="absolute inset-0 flex flex-col justify-end items-center p-2 sm:p-3 m-1 z-0 mb-5">
-        <ImagePlaceholder width={5} height={5} />
-      </div>
-      {pkg.image && (
-        <img
-          src={pkg.image}
-          alt={pkg.name}
-          className="absolute inset-0 w-full h-full object-cover z-10 p-1"
+      <span
+        className={`flex items-center justify-center h-6 w-6 rounded-full shrink-0`}
+      >
+        <Icon
+          className={`shrink-0 ${iconClassName ?? ""}`}
+          color={isActive ? "currentColor" : "currentColor"}
         />
-      )}
-      <div className="absolute inset-0 bg-black/20 flex flex-col justify-end items-center p-2 sm:p-3 m-1 z-20">
-        <h3 className="font-almarai tracking-wide text-[0.85rem] md:text-[1.05rem] text-white">
-          {pkg.name}
-        </h3>
-      </div>
-    </div>
+      </span>
+      <h3 className="font-ubermove tracking-wide text-[0.75rem] md:text-[0.9rem] font-bold whitespace-nowrap">
+        {pkg.name}
+      </h3>
+    </button>
   );
 };
 

@@ -3,123 +3,188 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import menuIcon from "@/assets/icons/menu.png";
-import logoIcon from "@/assets/icons/logo.png";
+import logoIcon from "@/assets/svgs/logo.svg";
+import logoWhiteIcon from "@/assets/svgs/logo-white.svg";
 import { NAV_LINKS } from "@/resources/navLinks";
-import SlidingNavbar from "./SlidingNavbar";
+import ThemeToggle from "./ThemeToggle";
+import { ExpandIcon } from "../icons/ExpandIcon";
 
 interface NavbarProps {
   navImageUrl?: string | null;
 }
 
 const Navbar = ({ navImageUrl }: NavbarProps) => {
-  const [isSticky, setIsSticky] = useState(false);
-  const [showMenu, setShowMenu] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Close mobile menu on route change
   useEffect(() => {
-    if (pathname !== "/") {
-      setIsSticky(false);
-      return;
-    }
-    const handleScroll = () => {
-      if (!navRef.current) return;
-      const navRect = navRef.current.getBoundingClientRect();
-      const banner = document.querySelector(".splideHome");
-      const bannerRect = banner ? banner.getBoundingClientRect() : null;
-      if (navRect.top <= 0 && (!bannerRect || bannerRect.bottom <= 0)) {
-        setIsSticky(true);
-      } else {
-        setIsSticky(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    setIsMenuOpen(false);
   }, [pathname]);
 
-  const stickyStyle =
-    isSticky && pathname === "/"
-      ? { height: "72px", position: "fixed" as const }
-      : { height: "72px" };
+  // Lock scroll (including mobile Safari, which scrolls the <html> element
+  // rather than <body>) while the mobile menu is open
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const scrollY = window.scrollY;
+    const { style: htmlStyle } = document.documentElement;
+    const { style: bodyStyle } = document.body;
+
+    const prevHtmlOverflow = htmlStyle.overflow;
+    const prevBodyOverflow = bodyStyle.overflow;
+    const prevBodyPosition = bodyStyle.position;
+    const prevBodyTop = bodyStyle.top;
+    const prevBodyWidth = bodyStyle.width;
+
+    htmlStyle.overflow = "hidden";
+    bodyStyle.overflow = "hidden";
+    bodyStyle.position = "fixed";
+    bodyStyle.top = `-${scrollY}px`;
+    bodyStyle.width = "100%";
+
+    return () => {
+      htmlStyle.overflow = prevHtmlOverflow;
+      bodyStyle.overflow = prevBodyOverflow;
+      bodyStyle.position = prevBodyPosition;
+      bodyStyle.top = prevBodyTop;
+      bodyStyle.width = prevBodyWidth;
+      window.scrollTo(0, scrollY);
+    };
+  }, [isMenuOpen]);
 
   return (
-    <>
-      <nav
-        ref={navRef}
-        className={`flex items-center justify-between md:pl-4 bg-mainBg border-borderColor transition-all duration-300 z-50 border-t-0 w-full h-64 ${
-          pathname === "/" ? "border-b-1.5" : "border-b-0"
-        }`}
-        style={
-          isSticky &&
-          pathname === "/" &&
-          typeof window !== "undefined" &&
-          window.innerWidth >= 768
-            ? stickyStyle
-            : { height: "72px" }
-        }
-      >
-        <Link href="/" className="cursor-pointer">
-          <div className="flex items-center gap-2.5 h-9 ml-8">
-            <img
-              src={logoIcon.src}
-              alt="Kriva Pictures Logo"
-              className="h-[29px] w-auto md:h-9"
-            />
-            <div className="md:h-10 h-9 flex flex-col justify-around leading-none">
-              <span className="font-barlow text-sm tracking-wide leading-none">
-                KRIVA PICTURES
-              </span>
-              <span className="block text-[10.5px] font-almarai tracking-wide leading-none">
-                PHOTOGRAPHY
-              </span>
-            </div>
-          </div>
-        </Link>
-        <div className="flex items-center">
-          <div className="py-4 px-8 gap-8">
-            <ul className="hidden space-x-7 md:flex mdxl:space-x-10 lg:space-x-14 text-mainText font-barlow font-medium tracking-wide text-sm">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`hover:text-mainText cursor-pointer ${
-                      (link.href === "/" ? pathname === "/" : pathname.startsWith(link.href))
-                        ? "border-b border-borderColor"
-                        : "hover:border-b border-borderColor"
-                    }`}
-                    style={{ paddingBottom: "4px" }}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div
-            className="px-8 flex items-center border-l-0 border-borderColor cursor-pointer"
-            style={{ height: "72px" }}
-            onClick={() => setShowMenu(true)}
-          >
-            <img src={menuIcon.src} alt="Menu" className="w-4 h-4" />
+    <nav
+      ref={navRef}
+      className={`relative flex items-center justify-between px-6 md:px-24 bg-mainBg transition-all duration-300 z-50 w-full h-20`}
+    >
+      {/* Logo */}
+      <Link href="/" className="cursor-pointer flex-shrink-0">
+        <div className="flex items-center gap-2.5">
+          <img
+            src={logoIcon.src}
+            alt="Kriva Pictures Logo"
+            className="h-8 w-auto md:h-8 dark:hidden"
+          />
+          <img
+            src={logoWhiteIcon.src}
+            alt="Kriva Pictures Logo"
+            className="h-8 w-auto md:h-8 hidden dark:block"
+          />
+          <div className="flex flex-col justify-center leading-tight mb-0.5 ml-0.5">
+            <span className="font-ubermove text-[13px] tracking-wide leading-tight">
+              Kriva
+            </span>
+            <span className="font-ubermove text-[13px] tracking-wide leading-tight">
+              Pictures
+            </span>
           </div>
         </div>
-      </nav>
-      {showMenu && (
-        <>
-          <div
-            className="fixed inset-0 z-50 bg-black/60"
-            onClick={() => setShowMenu(false)}
-            aria-label="Close menu overlay"
-          />
-          <SlidingNavbar
-            onClose={() => setShowMenu(false)}
-            onMenuItemClick={() => setShowMenu(false)}
-            navImageUrl={navImageUrl}
-          />
-        </>
-      )}
-    </>
+      </Link>
+
+      {/* Nav Links - centered */}
+      <div className="hidden md:flex items-center">
+        <ul className="flex space-x-8 lg:space-x-10 text-mainText font-ubermove font-medium tracking-wide text-sm">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className={`hover:text-mainText cursor-pointer transition-colors ${
+                  (
+                    link.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(link.href)
+                  )
+                    ? "border-b border-borderColor"
+                    : "hover:border-b border-borderColor"
+                }`}
+                style={{ paddingBottom: "4px" }}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="flex items-center">
+        {/* Theme Toggle */}
+        <ThemeToggle />
+
+        {/* Mobile Menu Toggle */}
+        <button
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          className="md:hidden flex-shrink-0 flex items-center justify-center cursor-pointer p-2 rounded-full transition-colors"
+          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-nav-menu"
+        >
+          {isMenuOpen ? (
+            // Close icon
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-mainText ml-2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          ) : (
+            // Hamburger / expand icon
+            <div className="w-5 ml-2">
+              <ExpandIcon className="w-4" />
+            </div>
+          )}
+        </button>
+      </div>
+
+      {/* Mobile Nav Menu */}
+      <div
+        id="mobile-nav-menu"
+        className={`md:hidden absolute top-full left-0 w-full bg-mainBg overflow-hidden transition-all duration-300 ease-in-out z-10 ${
+          isMenuOpen ? "max-h-96 opacity-100 pb-9" : "max-h-0 opacity-0"
+        }`}
+      >
+        <ul className="flex flex-col text-mainText font-ubermove font-medium tracking-wide text-base px-14 py-2 text-right">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                className={`block py-3 cursor-pointer transition-colors ${
+                  (
+                    link.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(link.href)
+                  )
+                    ? "text-mainText"
+                    : "hover:text-mainText"
+                }`}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Backdrop overlay: blurs and disables interaction with content below the menu */}
+      <div
+        aria-hidden="true"
+        onClick={() => setIsMenuOpen(false)}
+        className={`md:hidden absolute left-0 top-full w-full h-[calc(100vh-5rem)] backdrop-blur-sm bg-mainBg/30 transition-opacity duration-300 ${
+          isMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
+    </nav>
   );
 };
 

@@ -146,7 +146,7 @@ const ContactFormInner = ({ initialMessage = "" }: ContactFormInnerProps) => {
     <form className="flex flex-col gap-6 mt-8 w-full" onSubmit={handleSubmit}>
       {(["name", "email", "phone", "message"] as Array<keyof FormState>).map(
         (field) => (
-          <label key={field} className="flex flex-col gap-1 font-ttjenevers">
+          <label key={field} className="flex flex-col gap-1 font-ubermove tracking-wide">
             <div className="flex flex-row justify-between items-center w-full">
               <span>{texts.footer.form[field]}</span>
               {errors[field] && (
@@ -158,7 +158,7 @@ const ContactFormInner = ({ initialMessage = "" }: ContactFormInnerProps) => {
             {field === "message" ? (
               <>
                 <textarea
-                  className="border-borderColor bg-[#ede7df] outline-none py-2 resize-none font-almarai px-3 mt-2"
+                  className="bg-input outline-none py-2 resize-none font-ubermove px-3 mt-2"
                   rows={4}
                   name={field}
                   value={form[field]}
@@ -174,7 +174,7 @@ const ContactFormInner = ({ initialMessage = "" }: ContactFormInnerProps) => {
               </>
             ) : (
               <input
-                className="border-borderColor bg-[#ede7df] outline-none py-2 font-almarai px-3 mt-2"
+                className="bg-input outline-none py-2 font-ubermove px-3 mt-2 rounded-sm"
                 type={
                   field === "email"
                     ? "email"
@@ -195,7 +195,7 @@ const ContactFormInner = ({ initialMessage = "" }: ContactFormInnerProps) => {
 
       {submitMessage.text && (
         <div
-          className={`text-sm p-3 rounded border ${
+          className={`text-sm p-3 rounded ${
             submitMessage.type === "success"
               ? "bg-green-50 border-green-200 text-green-700"
               : "bg-red-50 border-red-200 text-red-700"
@@ -207,7 +207,7 @@ const ContactFormInner = ({ initialMessage = "" }: ContactFormInnerProps) => {
 
       <button
         type="submit"
-        className="border border-borderColor px-8 py-2 mt-2 w-fit self-end font-barlow tracking-wider bg-white hover:underline disabled:opacity-60 disabled:cursor-not-allowed"
+        className="bg-btnBg rounded-md px-8 py-2.5 mt-2 w-fit self-end font-ubermove text-btnText tracking-wider hover:opacity-90 font-bold disabled:opacity-60 disabled:cursor-not-allowed text-sm"
         disabled={loading}
       >
         {loading ? "Sending..." : texts.footer.form.submit}

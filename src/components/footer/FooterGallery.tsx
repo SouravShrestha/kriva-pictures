@@ -1,6 +1,7 @@
 "use client";
 
 import { Splide, SplideSlide } from "@splidejs/react-splide";
+import "@splidejs/react-splide/css";
 import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
 import { withCloudinaryOptimization } from "@/utils/cloudinaryUtils";
 

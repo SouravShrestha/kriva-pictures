@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --color-mainBg: #ffffff;
+    --color-mainText: #0e0e0e;
+    --color-secondaryText: #6b6b6b;
+    --color-borderColor: #333333;
+    --color-borderLight: #e5e5e5;
+    --color-colorSecondary: #ede7df;
+    --color-colorSecondaryDark: #d4cec8;
+    --color-input: #fcfaf8;
+    --color-cardBg: #f8f8f8;
+    --color-btnBg: #0e0e0e;
+    --color-btnText: #fefefe;
+  }
+
+  .dark {
+    --color-mainBg: #0e0e0e;
+    --color-mainText: #fefefe;
+    --color-secondaryText: #a3a3a3;
+    --color-borderColor: #cccccc;
+    --color-borderLight: #333333;
+    --color-colorSecondary: #1e1e1e;
+    --color-colorSecondaryDark: #2a2a2a;
+    --color-input: #1a1a1a;
+    --color-cardBg: #111111;
+    --color-btnBg: #fefefe;
+    --color-btnText: #0e0e0e;
+  }
+}
+
 html,
 body {
   overflow-x: hidden;
@@ -31,22 +61,25 @@ body {
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Ubermove";
+  src: url("/fonts/ubermovemdeium.otf") format("opentype");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ubermove";
+  src: url("/fonts/ubermovebold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
+
 .splide__spinner {
   display: none !important;
 }
 
 .gradient-loader {
-  background: linear-gradient(to right, #3b82f6, #a855f7, #ec4899);
-  background-size: 200% 100%;
+  background: var(--color-mainText);
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  animation: gradient-shimmer 2s infinite;
-}
-
-@keyframes gradient-shimmer {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
 }

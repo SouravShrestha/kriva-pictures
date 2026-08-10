@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
-const colors = require('./src/assets/styles/colors');
 
 module.exports = {
+  darkMode: 'class',
   content: [
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,13 +9,24 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ...colors,
+        mainBg: 'var(--color-mainBg)',
+        borderColor: 'var(--color-borderColor)',
+        borderLight: 'var(--color-borderLight)',
+        mainText: 'var(--color-mainText)',
+        secondaryText: 'var(--color-secondaryText)',
+        colorSecondary: 'var(--color-colorSecondary)',
+        colorSecondaryDark: 'var(--color-colorSecondaryDark)',
+        input: 'var(--color-input)',
+        cardBg: 'var(--color-cardBg)',
+        btnBg: 'var(--color-btnBg)',
+        btnText: 'var(--color-btnText)',
       },
       fontFamily: {
         meysha: ['Meysha', 'serif'],
         barlow: ['Barlow', 'sans-serif'],
         ttjenevers: ['TT Jenevers', 'serif'],
         almarai: ['Almarai', 'sans-serif'],
+        ubermove: ['Ubermove', 'sans-serif'],
       },
       borderWidth: {
         '1.5': '1.45px',

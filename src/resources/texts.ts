@@ -1,40 +1,38 @@
 const texts = {
   sectionOne: {
-    heading: "You have come to the right place",
-    celebrations: "CELEBRATIONS",
-    and: "and",
-    moments: "MOMENTS",
-    subheading: "We work with you personally to create timeless memories from your most special occasions.",
-    description: "Thank you so much for showing interest in our work and considering Kriva Pictures to capture your important milestones! Whether it's a wedding, engagement, birthday, maternity, baby shower, or any other celebration, our goal is to bring your vision to life and preserve those moments exactly as you imagine them. We truly love photography, and we're here for you every step of the way to ensure your memories are captured beautifully and cherished forever.",
-    descriptionShort: "Thank you so much for showing interest in our work and considering Kriva Pictures to capture your important milestones! We truly love photography, and we're here for you every step of the way to ensure your memories are captured beautifully and cherished forever.",
-    button: "EXPLORE ALL SERVICES",
+    headingAccent: "We Capture",
+    headingLine1: "Every Moment",
+    headingLine2: "Beautifully",
+    description:
+      "Our job is to catch every second, so you and your loved ones can just let go and live in the moment.",
+    button: "Get in Touch",
   },
   movingTextBanner: {
     textItems: [
-      "BABY",
-      "MATERNITY",
-      "EVENTS",
-      "WEDDING",
-      "ENGAGEMENTS",
-      "PORTRAITS",
+      "Newborn",
+      "Maternity",
+      "Events",
+      "Weddings",
+      "Engagements",
+      "Portraits",
     ],
   },
   sectionTwo: {
     services: [
       {
-        title: "baby sessions",
-        desc: "We include a mini session with our Baby Photography Package to help you and your little one feel relaxed and comfortable, making your photos natural and full of love.",
+        title: "Newborn",
+        desc: "Soft light, slow moments, and plenty of patience. Our Baby Photography Package is designed around your little one's schedule, so every shot feels natural, tender, and true to those first days.",
       },
       {
-        title: "maternity",
-        desc: "We include a mini session with our Maternity Package to help you feel relaxed and glowing, capturing natural and heartfelt moments of this special journey.",
+        title: "Maternity",
+        desc: "This is a season worth pausing for. Our Maternity Package creates a calm, unhurried space to celebrate your changing body and the anticipation of what's to come.",
       },
       {
-        title: "special occasions",
-        desc: "We include a mini session with our Special Occasions Package to help you feel at ease and enjoy the moment, while we capture genuine memories you'll cherish forever.",
+        title: "Events",
+        desc: "From the first toast to the last dance, our Special Occasions Package keeps us close but unobtrusive, so you can stay present while we quietly capture the moments that mattered.",
       },
     ],
-    button: "Explore our packages",
+    button: "Explore All Packages",
   },
   sectionThree: {
     heading1: "LETS DO THINGS",
@@ -42,7 +40,8 @@ const texts = {
     heading2Accent: "differently",
     testimonial: {
       quote: "My family was blown away when they saw the beautiful photos.",
-      details: '"She delivered on time and the photos look amazing. They turned out exactly and I mean exactly how I envisioned. I couldn\'t believe it. Have even more to say? OK but keep it short though!"',
+      details:
+        '"She delivered on time and the photos look amazing. They turned out exactly and I mean exactly how I envisioned. I couldn\'t believe it. Have even more to say? OK but keep it short though!"',
       name: "LISA & STEVIE | GENDER REVEAL",
       prev: "PREV",
       next: "NEXT",
@@ -51,20 +50,19 @@ const texts = {
     notes: "notes",
   },
   sectionFour: {
-    button: "LET'S GET IN TOUCH",
-    aboutMe: "about us",
+    aboutMe: "Who are we?",
     subtitle: "photographer • entreprenuer • artist",
     paragraphs: [
-      "We thrive on capturing the genuine emotions and unique stories of every couple we work with. With a blend of creativity and professionalism, we aim to turn your cherished moments into beautiful, lasting memories that reflect the essence of your love.",
-      "For us, photography is not just about pictures—it's about connection. We believe every couple has a story worth telling, and our job is to bring that story to life in the most authentic way possible.",
-      "Whether it's the quiet glances, the bursts of laughter, or the unspoken emotions, we focus on the in-between moments that truly define your journey together.",
+      "We thrive on capturing genuine emotions and the unique stories of every person and family we work with. With a blend of creativity and professionalism, we aim to turn your cherished moments into beautiful, lasting memories that reflect the essence of who you are and what you're celebrating.",
+      "For us, photography is not just about pictures-it's about connection. We believe every milestone, from a wedding day to a new arrival, holds a story worth telling, and our job is to bring that story to life in the most authentic way possible",
+      "Whether it's the quiet glances, the bursts of laughter, the tiny details of a newborn's hands, or the unspoken emotions between family members, we focus on the in-between moments that truly define your journey.",
     ],
   },
   slidingNavbar: {
     bio: "Hi, we're Kriva Pictures. We would love the opportunity to work with you and capture the vision you have for your wedding day in every way you imagine. We're passionate about photography and weddings, and we'll be with you every step of the way!",
   },
   footer: {
-    bookSession: "Book your first session today",
+    bookSession: "Book your session today",
     email: "krivapictures.au@gmail.com",
     phone: "+61 9876452367",
     address: ["16 Arrietta Cl", "Charnwood ACT 2615, Australia"],
@@ -75,7 +73,7 @@ const texts = {
       email: "Email (optional)",
       phone: "Phone",
       message: "Message",
-      submit: "SUBMIT",
+      submit: "Submit",
     },
   },
 } as const;
