@@ -10,7 +10,7 @@ export const env = {
   cloudinaryApiSecret: requireEnv("CLOUDINARY_API_SECRET"),
   /**
    * Optional root folder under which all environment-specific Cloudinary
-   * assets live (e.g. "test", "qa"). Leave unset in production if assets
+   * assets live (e.g. "test"). Leave unset in production if assets
    * are stored at the account root.
    */
   cloudinaryRootFolder: process.env.CLOUDINARY_ROOT_FOLDER || "",

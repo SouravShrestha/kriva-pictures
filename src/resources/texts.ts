@@ -69,6 +69,7 @@ const texts = {
     email: "hello@krivapictures.com.au",
     phone: "+61 452 322 630",
     address: ["16 Arrietta Cl", "Charnwood ACT 2615, Australia"],
+    mapLink: "https://maps.app.goo.gl/sLE8Dd8WQpfM4PDV7",
     facebook: "https://www.facebook.com/profile.php?id=61576409733973",
     instagram: "https://www.instagram.com/kriva_pictures",
     form: {

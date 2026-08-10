@@ -17,9 +17,3 @@ name = "kriva-pictures-test"
 
 [env.test.vars]
 NEXT_PUBLIC_ENV = "TEST"
-
-[env.qa]
-name = "kriva-pictures-qa"
-
-[env.qa.vars]
-NEXT_PUBLIC_ENV = "QA"

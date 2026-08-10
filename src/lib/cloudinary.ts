@@ -48,7 +48,7 @@ async function search(options: SearchOptions): Promise<SearchResult> {
 
 /**
  * Prefixes a Cloudinary folder path with the configured root folder
- * (e.g. "test", "qa"), if any. Use this when building `folder`/`asset_folder`
+ * (e.g. "test"), if any. Use this when building `folder`/`asset_folder`
  * search expressions so the same code works across environments regardless
  * of whether assets are nested under a root folder.
  */

@@ -64,8 +64,15 @@ const ContactMain = ({ initialMessage }: ContactMainProps) => {
               <MapIcon className="w-4 h-4 mr-0.5" />
               Address
             </div>
-            <div className="font-ubermove tracking-wide text-sm text-mainText">{texts.footer.address[0]}</div>
-            <div className="font-ubermove tracking-wide text-sm text-mainText">{texts.footer.address[1]}</div>
+            <a
+              href={texts.footer.mapLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block hover:underline"
+            >
+              <div className="font-ubermove tracking-wide text-sm text-mainText">{texts.footer.address[0]}</div>
+              <div className="font-ubermove tracking-wide text-sm text-mainText">{texts.footer.address[1]}</div>
+            </a>
           </div>
           <div>
             <div className="uppercase tracking-wide text-sm mb-2 font-ubermove">Social</div>

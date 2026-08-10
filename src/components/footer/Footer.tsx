@@ -101,12 +101,17 @@ const Footer = ({ footerImages = [] }: FooterProps) => {
                 </div>
 
                 {/* Address */}
-                <div className="flex items-start gap-3">
+                <a
+                  href={texts.footer.mapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 hover:text-mainText transition-colors"
+                >
                   <MapIcon className="w-5 h-5 text-borderColor shrink-0 mt-0.5" />
                   <span className="font-ubermove text-sm tracking-wide text-borderColor">
                     {texts.footer.address[0]}, {texts.footer.address[1]}
                   </span>
-                </div>
+                </a>
               </div>
 
               {/* Schedule CTA Button */}

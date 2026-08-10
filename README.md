@@ -38,7 +38,6 @@ The project supports multiple environments via `env-cmd`:
 | Environment | Config File  | Dev Command           | Build Command         |
 | ----------- | ------------ | --------------------- | --------------------- |
 | Test        | `.env.test`  | `pnpm preview:test`   | `pnpm build:test`     |
-| QA          | `.env.qa`    | `pnpm preview:qa`     | `pnpm build:qa`       |
 | Production  | `.env.prod`  | `pnpm preview:prod`   | `pnpm build:prod`     |
 
 ## Deployment
@@ -50,9 +49,9 @@ The project supports multiple environments via `env-cmd`:
 
 CI/CD via GitHub Actions:
 
-- **Test** - Triggered on pushes to `main` and `f/**` feature branches
-- **QA** - Triggered on release creation
-- **Production** - Manual deployment using a specific release tag
+- **Test** - Triggered on every push. Builds, lints, and deploys to the `test` Cloudflare Worker.
+- **Release** - On pushes to `main`, after the test job passes, `release-please` opens/updates a release PR and cuts a GitHub release when merged.
+- **Production** - Automatically deployed to the production Cloudflare Worker when a release is created by `release-please`.
 
 ## License
 
