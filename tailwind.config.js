@@ -16,6 +16,7 @@ module.exports = {
         secondaryText: 'var(--color-secondaryText)',
         colorSecondary: 'var(--color-colorSecondary)',
         colorSecondaryDark: 'var(--color-colorSecondaryDark)',
+        blurOverlay: 'var(--color-blurOverlay)',
         input: 'var(--color-input)',
         cardBg: 'var(--color-cardBg)',
         btnBg: 'var(--color-btnBg)',

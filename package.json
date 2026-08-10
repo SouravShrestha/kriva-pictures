@@ -3,6 +3,8 @@
   "version": "0.3.0",
   "private": true,
   "dependencies": {
+    "@chakra-ui/react": "3.36.1",
+    "@emotion/react": "11.14.0",
     "@splidejs/react-splide": "^0.7.12",
     "@splidejs/splide": "^4.1.4",
     "@splidejs/splide-extension-grid": "^0.4.1",

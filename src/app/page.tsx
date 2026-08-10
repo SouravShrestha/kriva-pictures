@@ -1,3 +1,4 @@
+import bannerService from "@/api/banner/bannerService";
 import imagesService from "@/api/images/imagesService";
 import SectionOne from "@/components/home/SectionOne";
 import SectionTwo from "@/components/home/SectionTwo";
@@ -20,9 +21,7 @@ export default async function HomePage() {
   const tags = sectionImageTags.sectionImages;
 
   const [
-    section1a,
-    section1b,
-    section1c,
+    bannerImages,
     section2a,
     section2b,
     section2c,
@@ -31,9 +30,7 @@ export default async function HomePage() {
     section4b,
     slideNav,
   ] = await Promise.all([
-    imagesService.getFirstImageByTag(tags.section1a),
-    imagesService.getFirstImageByTag(tags.section1b),
-    imagesService.getFirstImageByTag(tags.section1c),
+    bannerService.fetchImageUrls("kp-main-banner"),
     imagesService.getFirstImageByTag(tags.section2a),
     imagesService.getFirstImageByTag(tags.section2b),
     imagesService.getFirstImageByTag(tags.section2c),
@@ -52,7 +49,7 @@ export default async function HomePage() {
     <div className="">
       <Navbar navImageUrl={slideNav} />
       <div className="bg-mainBg text-mainText relative flex flex-col">
-        <SectionOne images={[section1a, section1b, section1c]} />
+        <SectionOne images={bannerImages} />
         <MovingTextBanner />
         <SectionTwo images={section2Images} />
         <SectionThree testimonials={testimonials} imageUrl={section3a} />

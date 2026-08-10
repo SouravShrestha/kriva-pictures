@@ -1,22 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import texts from "@/resources/texts";
-import { withCloudinaryOptimization } from "@/utils/cloudinaryUtils";
 import { SquigglyLineIcon } from "@/components/icons/SquigglyLineIcon";
 import ArrowIcon from "../icons/ArrowIcon";
-import ImagePlaceholder from "@/components/shared/ImagePlaceholder";
+import SectionOneCarousel from "@/components/home/SectionOneCarousel";
+import ImagePlaceholder from "../shared/ImagePlaceholder";
 
 interface SectionOneProps {
   images: (string | null)[];
 }
 
 const SectionOne = ({ images }: SectionOneProps) => {
-  const [img1, img2, img3] = images;
-
   return (
-    <section className="w-full flex flex-col md:flex-row items-center justify-between px-6 sm:px-8 md:px-36 gap-10 md:gap-16 mt-10 md:mt-0">
+    <section className="w-full flex flex-col md:flex-row items-center justify-between md:px-32 gap-10 md:gap-16 mt-10 md:mt-0">
       {/* Left Content */}
-      <div className="flex flex-col items-start justify-center w-full max-w-lg">
+      <div className="flex flex-col items-start justify-center px-6 md:px-0">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold font-ubermove tracking-wide">
           {texts.sectionOne.headingAccent}
         </h1>
@@ -43,50 +40,8 @@ const SectionOne = ({ images }: SectionOneProps) => {
       </div>
 
       {/* Right Image Grid */}
-      <div className="w-full md:w-[45%] h-[380px] sm:h-[460px] md:h-[calc(100vh-80px-52px)] pt-6 pb-10 px-2 sm:px-6 md:px-10">
-        <div className="w-full h-1/2 flex gap-2 justify-end">
-          {img1 && (
-            <div className="relative w-1/3 h-[70%] mr-2 self-end">
-              <Image
-                src={withCloudinaryOptimization(img1)}
-                alt="Featured photo 1"
-                fill
-                className="object-cover rounded-md z-10"
-              />
-              <div className="w-full h-full bg-cardBg absolute top-0 rounded-md">
-                <ImagePlaceholder />
-              </div>
-            </div>
-          )}
-          {img2 && (
-            <div className="relative w-2/3 h-full">
-              <Image
-                src={withCloudinaryOptimization(img2)}
-                alt="Featured photo 2"
-                fill
-                className="object-cover rounded-md z-10"
-              />
-              <div className="w-full h-full bg-cardBg absolute top-0 rounded-md">
-                <ImagePlaceholder />
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="relative w-full h-[40%] p-2 mt-4">
-          {img3 && (
-            <>
-              <Image
-                src={withCloudinaryOptimization(img3)}
-                alt="Featured photo 1"
-                fill
-                className="object-cover rounded-md z-10"
-              />
-              <div className="w-full h-full bg-cardBg absolute top-0 rounded-md">
-                <ImagePlaceholder />
-              </div>
-            </>
-          )}
-        </div>
+      <div className="w-full md:w-full h-[380px] md:h-[calc(100vh-80px-52px)] pt-6 pb-10 flex items-center justify-center overflow-hidden md:ml-10">
+        <SectionOneCarousel images={images} />
       </div>
     </section>
   );

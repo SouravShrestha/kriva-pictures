@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import PackageCard from "./PackageCard";
 import MenuCard from "./MenuCard";
 import starIcon from "@/assets/icons/star.png";
@@ -15,7 +16,12 @@ interface PackageMainProps {
 }
 
 const PackageMain = ({ packages }: PackageMainProps) => {
-  const [activePackage, setActivePackage] = useState<Package | null>(packages[0] ?? null);
+  const searchParams = useSearchParams();
+  const packageId = searchParams.get("package");
+  const initialPackage =
+    packages.find((p) => p.id === packageId) ?? packages[0] ?? null;
+
+  const [activePackage, setActivePackage] = useState<Package | null>(initialPackage);
   const [gridCols, setGridCols] = useState(3);
   const topMenuRef = useRef<HTMLDivElement>(null);
 

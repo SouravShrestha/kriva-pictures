@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Navbar from "@/components/nav/Navbar";
 import PackageMain from "@/components/packages/PackageMain";
 import packagesService from "@/api/packages/packagesService";
@@ -15,7 +16,9 @@ export default function PackagesPage() {
   return (
     <>
       <Navbar />
-      <PackageMain packages={packages} />
+      <Suspense>
+        <PackageMain packages={packages} />
+      </Suspense>
     </>
   );
 }

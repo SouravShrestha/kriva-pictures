@@ -14,7 +14,11 @@ const SectionTwo = ({ images }: SectionTwoProps) => {
     <section className="w-full md:mt-[72px] mt-[32px]">
       <div className="mx-auto flex flex-col md:flex-row">
         {texts.sectionTwo.services.map((s, i) => (
-          <div key={i} className="flex flex-col items-center px-8 py-10 flex-1">
+          <Link
+            key={i}
+            href={`/packages?package=${encodeURIComponent(s.packageId)}`}
+            className="flex flex-col items-center px-8 py-10 flex-1"
+          >
             <div className="relative h-48 w-full md:w-64 max-w-80 rounded-md mb-8">
               <Image
                 src={withCloudinaryOptimization(images[i] ?? "")}
@@ -31,7 +35,7 @@ const SectionTwo = ({ images }: SectionTwoProps) => {
             <p className="font-almarai leading-7 text-base text-justify text-mainText max-w-xs">
               {s.desc}
             </p>
-          </div>
+          </Link>
         ))}
       </div>
       <div className="w-full flex justify-end items-center md:px-20 px-6 md:pb-16 md:pt-10 pt-8 pb-12">

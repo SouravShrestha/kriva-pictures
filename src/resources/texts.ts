@@ -22,14 +22,17 @@ const texts = {
       {
         title: "Newborn",
         desc: "Soft light, slow moments, and plenty of patience. Our Baby Photography Package is designed around your little one's schedule, so every shot feels natural, tender, and true to those first days.",
+        packageId: "newborn-signature",
       },
       {
         title: "Maternity",
         desc: "This is a season worth pausing for. Our Maternity Package creates a calm, unhurried space to celebrate your changing body and the anticipation of what's to come.",
+        packageId: "maternity-signature",
       },
       {
         title: "Events",
         desc: "From the first toast to the last dance, our Special Occasions Package keeps us close but unobtrusive, so you can stay present while we quietly capture the moments that mattered.",
+        packageId: "events",
       },
     ],
     button: "Explore All Packages",
