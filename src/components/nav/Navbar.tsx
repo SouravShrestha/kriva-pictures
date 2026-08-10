@@ -19,10 +19,13 @@ const Navbar = ({ navImageUrl }: NavbarProps) => {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Close mobile menu on route change
-  useEffect(() => {
+  // Close mobile menu on route change. Adjusted during render (rather than in
+  // an effect) so it applies before paint, avoiding an extra render pass.
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
     setIsMenuOpen(false);
-  }, [pathname]);
+  }
 
   // Lock scroll (including mobile Safari, which scrolls the <html> element
   // rather than <body>) while the mobile menu is open
