@@ -62,7 +62,7 @@ const PackageMain = ({ packages }: PackageMainProps) => {
   };
 
   return (
-    <div className="min-h-screen bg-mainBg py-8 md:py-16 mt-4">
+    <div className="min-h-screen bg-mainBg py-8 md:py-16 mt-4 flex-col items-center justify-center align-middle">
       <div className="text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl md:text-4xl font-ubermove text-mainText mb-4 md:mb-6 leading-10 tracking-wide">
           Capture Your Story, Beautifully
@@ -82,7 +82,7 @@ const PackageMain = ({ packages }: PackageMainProps) => {
         </p>
       </div>
 
-      <div className="px-5 md:px-32 pt-6">
+      <div className="px-5 md:px-32 pt-6 max-w-[1200px] mx-auto">
         {packages.length === 0 ? (
           <div className="flex w-full bg-cardBg justify-center items-center mt-9 md:mt-14 h-[50vh]">
             <ImagePlaceholder title="No packages available" />
