@@ -6,9 +6,8 @@ import SectionThree from "@/components/home/SectionThree";
 import SectionFour from "@/components/home/SectionFour";
 import MovingTextBanner from "@/components/shared/MovingTextBanner";
 import Navbar from "@/components/nav/Navbar";
-import testimonialsData from "@/data/testimonials.json";
+import testimonialsService from "@/api/testimonials/testimonialsService";
 import sectionImageTags from "@/data/images.json";
-import type { Testimonial } from "@/types/testimonials";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -29,6 +28,7 @@ export default async function HomePage() {
     section4a,
     section4b,
     slideNav,
+    testimonials,
   ] = await Promise.all([
     bannerService.fetchImageUrls("kp-main-banner"),
     imagesService.getFirstImageByTag(tags.section2a),
@@ -38,12 +38,12 @@ export default async function HomePage() {
     imagesService.getFirstImageByTag(tags.section4a),
     imagesService.getFirstImageByTag(tags.section4b),
     imagesService.getFirstImageByTag(tags.slideNav),
+    testimonialsService.getAll(),
   ]);
 
   const section2Images = [section2a, section2b, section2c].filter(
     (u): u is string => u !== null,
   );
-  const testimonials = testimonialsData as Testimonial[];
 
   return (
     <div className="">

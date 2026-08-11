@@ -1,10 +1,11 @@
-import faqData from "@/data/faqs.json";
+import { getOrFallback } from "@/lib/kv";
+import fallback from "@/data/faqs.json";
 import type { FaqCategory } from "@/types/faq";
 import type { IFaqService } from "./IFaqService";
 
 const faqService: IFaqService = {
-  getCategories(): FaqCategory[] {
-    return faqData satisfies FaqCategory[];
+  getCategories(): Promise<FaqCategory[]> {
+    return getOrFallback<FaqCategory[]>("faqs", fallback as FaqCategory[]);
   },
 };
 

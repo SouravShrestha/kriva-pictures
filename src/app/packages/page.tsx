@@ -10,8 +10,8 @@ export const metadata: Metadata = {
     "Explore our flexible photography packages - baby sessions, maternity, newborn, family, and special occasions. All beautifully edited and delivered digitally.",
 };
 
-export default function PackagesPage() {
-  const packages = packagesService.getPackages();
+export default async function PackagesPage() {
+  const packages = await packagesService.getPackages();
 
   return (
     <>

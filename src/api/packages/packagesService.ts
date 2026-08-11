@@ -1,15 +1,16 @@
-import packagesData from "@/data/packages.json";
-import addonsData from "@/data/addons.json";
+import { getOrFallback } from "@/lib/kv";
+import fallbackPackages from "@/data/packages.json";
+import fallbackAddons from "@/data/addons.json";
 import type { Package, Addon } from "@/types/packages";
 import type { IPackagesService } from "./IPackagesService";
 
 const packagesService: IPackagesService = {
-  getPackages(): Package[] {
-    return packagesData satisfies Package[];
+  getPackages(): Promise<Package[]> {
+    return getOrFallback<Package[]>("packages", fallbackPackages as Package[]);
   },
 
-  getAddons(): Addon[] {
-    return addonsData satisfies Addon[];
+  getAddons(): Promise<Addon[]> {
+    return getOrFallback<Addon[]>("addons", fallbackAddons as Addon[]);
   },
 };
 

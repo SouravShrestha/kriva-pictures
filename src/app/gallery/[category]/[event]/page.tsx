@@ -9,9 +9,11 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return galleryService
-    .getCategorySlugs()
-    .flatMap((categorySlug) => galleryService.getEventSlugs(categorySlug));
+  const categorySlugs = await galleryService.getCategorySlugs();
+  const eventSlugGroups = await Promise.all(
+    categorySlugs.map((slug) => galleryService.getEventSlugs(slug))
+  );
+  return eventSlugGroups.flat();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

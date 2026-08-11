@@ -43,3 +43,6 @@ pnpm-debug.log*
 # local images
 src/assets/images/section-images
 public/section-images
+
+# wrangler local state (local KV, dev cache)
+.wrangler

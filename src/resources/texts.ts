@@ -56,9 +56,9 @@ const texts = {
     aboutMe: "Who are we?",
     subtitle: "photographer • entreprenuer • artist",
     paragraphs: [
-      "We thrive on capturing genuine emotions and the unique stories of every person and family we work with. With a blend of creativity and professionalism, we aim to turn your cherished moments into beautiful, lasting memories that reflect the essence of who you are and what you're celebrating.",
-      "For us, photography is not just about pictures-it's about connection. We believe every milestone, from a wedding day to a new arrival, holds a story worth telling, and our job is to bring that story to life in the most authentic way possible",
-      "Whether it's the quiet glances, the bursts of laughter, the tiny details of a newborn's hands, or the unspoken emotions between family members, we focus on the in-between moments that truly define your journey.",
+      "Every family, every couple, every milestone has its own rhythm and we spend time learning yours before we ever pick up a camera. That's how the photos end up feeling less like a shoot and more like a memory.",
+      "Connection comes first, technique second. We'd rather you forget we're in the room than pose for us, because the moments worth keeping usually happen when no one's trying too hard.",
+      "A quiet glance, an unplanned laugh, the way a newborn's hand curls around a finger. These are the details that don't make it into a highlight reel, but they're the ones you'll actually return to years from now.",
     ],
   },
   slidingNavbar: {

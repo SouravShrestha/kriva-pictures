@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import galleryData from "@/data/gallery.json";
+import galleryService from "@/api/gallery/galleryService";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://krivapictures.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
     { url: `${BASE_URL}/gallery`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
@@ -11,15 +11,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/faq`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   ];
 
-  const galleryRoutes: MetadataRoute.Sitemap = galleryData.categories.flatMap((cat) => [
+  const categorySlugs = await galleryService.getCategorySlugs();
+  const eventSlugGroups = await Promise.all(
+    categorySlugs.map((slug) => galleryService.getEventSlugs(slug))
+  );
+
+  const galleryRoutes: MetadataRoute.Sitemap = categorySlugs.flatMap((catSlug, i) => [
     {
-      url: `${BASE_URL}/gallery/${cat.slug}`,
+      url: `${BASE_URL}/gallery/${catSlug}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
-    ...cat.events.map((event) => ({
-      url: `${BASE_URL}/gallery/${cat.slug}/${event.slug}`,
+    ...eventSlugGroups[i].map((e) => ({
+      url: `${BASE_URL}/gallery/${e.category}/${e.event}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.6,

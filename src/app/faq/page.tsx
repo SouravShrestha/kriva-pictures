@@ -9,8 +9,8 @@ export const metadata: Metadata = {
     "Find answers to frequently asked questions about Kriva Pictures photography sessions, pricing, and booking.",
 };
 
-export default function FaqPage() {
-  const categories = faqService.getCategories();
+export default async function FaqPage() {
+  const categories = await faqService.getCategories();
 
   return (
     <>

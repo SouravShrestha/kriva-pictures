@@ -11,7 +11,8 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return galleryService.getCategorySlugs().map((slug) => ({ category: slug }));
+  const slugs = await galleryService.getCategorySlugs();
+  return slugs.map((slug) => ({ category: slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

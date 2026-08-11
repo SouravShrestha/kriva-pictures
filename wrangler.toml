@@ -12,8 +12,16 @@ binding = "ASSETS"
 [vars]
 NEXT_PUBLIC_ENV = "PROD"
 
+[[kv_namespaces]]
+binding = "KP_DATA"
+id = "4caca2ea2eff48eb8826d4f300a213c8"
+
 [env.test]
 name = "kriva-pictures-test"
 
 [env.test.vars]
 NEXT_PUBLIC_ENV = "TEST"
+
+[[env.test.kv_namespaces]]
+binding = "KP_DATA"
+id = "243da426f6be46adb50d1626231e592c"

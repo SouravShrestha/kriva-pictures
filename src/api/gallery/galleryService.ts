@@ -1,10 +1,13 @@
 import { cache } from "react";
+import { getOrFallback } from "@/lib/kv";
 import cloudinaryClient from "@/lib/cloudinary";
-import galleryData from "@/data/gallery.json";
+import fallback from "@/data/gallery.json";
 import type { GalleryCategoryConfig, GalleryCategory, GalleryEvent } from "@/types/gallery";
 import type { IGalleryService } from "./IGalleryService";
 
-const categories = galleryData.categories satisfies GalleryCategoryConfig[];
+async function getCategories(): Promise<GalleryCategoryConfig[]> {
+  return getOrFallback<GalleryCategoryConfig[]>("gallery", fallback as GalleryCategoryConfig[]);
+}
 
 interface FolderResources {
   coverImage: string;
@@ -50,35 +53,33 @@ async function resolveEvent(
 }
 
 const galleryService: IGalleryService = {
-  getCategorySlugs(): string[] {
+  async getCategorySlugs(): Promise<string[]> {
+    const categories = await getCategories();
     return categories.map((c) => c.slug);
   },
 
-  getEventSlugs(categorySlug: string): { category: string; event: string }[] {
+  async getEventSlugs(categorySlug: string): Promise<{ category: string; event: string }[]> {
+    const categories = await getCategories();
     const cat = categories.find((c) => c.slug === categorySlug);
     if (!cat) return [];
     return cat.events.map((e) => ({ category: categorySlug, event: e.slug }));
   },
 
   async resolveCategories(): Promise<GalleryCategory[]> {
+    const categories = await getCategories();
     return Promise.all(
       categories.map(async (cat) => {
         const events = await Promise.all(
           cat.events.map((e) => resolveEvent(cat.cloudinaryFolder, e.slug, e.name, e.date))
         );
         const coverImage = events[0]?.coverImage ?? "";
-        return {
-          slug: cat.slug,
-          name: cat.name,
-          cloudinaryFolder: cat.cloudinaryFolder,
-          coverImage,
-          events,
-        };
+        return { slug: cat.slug, name: cat.name, cloudinaryFolder: cat.cloudinaryFolder, coverImage, events };
       })
     );
   },
 
   async resolveCategoryBySlug(categorySlug: string): Promise<GalleryCategory | null> {
+    const categories = await getCategories();
     const cat = categories.find((c) => c.slug === categorySlug);
     if (!cat) return null;
 
@@ -86,19 +87,11 @@ const galleryService: IGalleryService = {
       cat.events.map((e) => resolveEvent(cat.cloudinaryFolder, e.slug, e.name, e.date))
     );
     const coverImage = events[0]?.coverImage ?? "";
-    return {
-      slug: cat.slug,
-      name: cat.name,
-      cloudinaryFolder: cat.cloudinaryFolder,
-      coverImage,
-      events,
-    };
+    return { slug: cat.slug, name: cat.name, cloudinaryFolder: cat.cloudinaryFolder, coverImage, events };
   },
 
-  async resolveEventBySlug(
-    categorySlug: string,
-    eventSlug: string
-  ): Promise<GalleryEvent | null> {
+  async resolveEventBySlug(categorySlug: string, eventSlug: string): Promise<GalleryEvent | null> {
+    const categories = await getCategories();
     const cat = categories.find((c) => c.slug === categorySlug);
     if (!cat) return null;
     const eventConfig = cat.events.find((e) => e.slug === eventSlug);
@@ -107,6 +100,7 @@ const galleryService: IGalleryService = {
   },
 
   async getEventImages(categorySlug: string, eventSlug: string): Promise<string[]> {
+    const categories = await getCategories();
     const cat = categories.find((c) => c.slug === categorySlug);
     if (!cat) return [];
     const { images } = await fetchFolderResources(`${cat.cloudinaryFolder}/${eventSlug}`);
