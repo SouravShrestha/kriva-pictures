@@ -50,7 +50,7 @@ const PackageCard = ({ pkg }: PackageCardProps) => {
             <h3 className="text-base font-ubermove tracking-wide text-mainText mb-6">
               What&apos;s included:
             </h3>
-            <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-x-6 md:w-2/3 md:gap-y-2.5 md:space-y-0">
+            <ul className="space-y-2 md:grid md:grid-cols-2 md:gap-x-6 md:w-[85%] md:gap-y-2.5 md:space-y-0">
               {pkg.includes.map((feature, idx) => {
                 const Icon = getIcon(feature.icon);
                 return (
