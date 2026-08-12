@@ -39,7 +39,7 @@ function byOrder<T extends { order: number }>(a: T, b: T): number {
 
 function resolveEvent(eventConfig: GalleryEventConfig): GalleryEvent {
   const { slug, name, date, cover } = eventConfig;
-  return { slug, name, date, coverImage: cover.secureUrl };
+  return { slug, name, date, coverImage: cover?.secureUrl ?? "" };
 }
 
 const galleryService: IGalleryService = {
