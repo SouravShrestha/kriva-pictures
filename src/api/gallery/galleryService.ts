@@ -2,19 +2,14 @@ import { cache } from "react";
 import { getOrFallback } from "@/lib/kv";
 import cloudinaryClient from "@/lib/cloudinary";
 import fallback from "@/data/gallery.json";
-import type { GalleryCategoryConfig, GalleryCategory, GalleryEvent } from "@/types/gallery";
+import type { GalleryCategoryConfig, GalleryEventConfig, GalleryCategory, GalleryEvent } from "@/types/gallery";
 import type { IGalleryService } from "./IGalleryService";
 
 async function getCategories(): Promise<GalleryCategoryConfig[]> {
   return getOrFallback<GalleryCategoryConfig[]>("gallery", fallback as GalleryCategoryConfig[]);
 }
 
-interface FolderResources {
-  coverImage: string;
-  images: string[];
-}
-
-const fetchFolderResources = cache(async (folderPath: string): Promise<FolderResources> => {
+const fetchFolderImages = cache(async (folderPath: string): Promise<string[]> => {
   const all: { publicId: string; secureUrl: string }[] = [];
   let nextCursor: string | undefined;
 
@@ -35,21 +30,16 @@ const fetchFolderResources = cache(async (folderPath: string): Promise<FolderRes
     nextCursor = result.next_cursor;
   } while (nextCursor);
 
-  const coverEntry = all.find((r) => r.publicId.startsWith("cover"));
-  const images = all.map((r) => r.secureUrl);
-  const coverImage = coverEntry?.secureUrl ?? images[0] ?? "";
-
-  return { coverImage, images };
+  return all.map((r) => r.secureUrl);
 });
 
-async function resolveEvent(
-  cloudinaryFolder: string,
-  slug: string,
-  name: string,
-  date: string
-): Promise<GalleryEvent> {
-  const { coverImage } = await fetchFolderResources(`${cloudinaryFolder}/${slug}`);
-  return { slug, name, date, coverImage };
+function byOrder<T extends { order: number }>(a: T, b: T): number {
+  return a.order - b.order;
+}
+
+function resolveEvent(eventConfig: GalleryEventConfig): GalleryEvent {
+  const { slug, name, date, cover } = eventConfig;
+  return { slug, name, date, coverImage: cover.secureUrl };
 }
 
 const galleryService: IGalleryService = {
@@ -67,15 +57,11 @@ const galleryService: IGalleryService = {
 
   async resolveCategories(): Promise<GalleryCategory[]> {
     const categories = await getCategories();
-    return Promise.all(
-      categories.map(async (cat) => {
-        const events = await Promise.all(
-          cat.events.map((e) => resolveEvent(cat.cloudinaryFolder, e.slug, e.name, e.date))
-        );
-        const coverImage = events[0]?.coverImage ?? "";
-        return { slug: cat.slug, name: cat.name, cloudinaryFolder: cat.cloudinaryFolder, coverImage, events };
-      })
-    );
+    return [...categories].sort(byOrder).map((cat) => {
+      const events = [...cat.events].sort(byOrder).map(resolveEvent);
+      const coverImage = events[0]?.coverImage ?? "";
+      return { slug: cat.slug, name: cat.name, cloudinaryFolder: cat.cloudinaryFolder, coverImage, events };
+    });
   },
 
   async resolveCategoryBySlug(categorySlug: string): Promise<GalleryCategory | null> {
@@ -83,9 +69,7 @@ const galleryService: IGalleryService = {
     const cat = categories.find((c) => c.slug === categorySlug);
     if (!cat) return null;
 
-    const events = await Promise.all(
-      cat.events.map((e) => resolveEvent(cat.cloudinaryFolder, e.slug, e.name, e.date))
-    );
+    const events = [...cat.events].sort(byOrder).map(resolveEvent);
     const coverImage = events[0]?.coverImage ?? "";
     return { slug: cat.slug, name: cat.name, cloudinaryFolder: cat.cloudinaryFolder, coverImage, events };
   },
@@ -96,15 +80,16 @@ const galleryService: IGalleryService = {
     if (!cat) return null;
     const eventConfig = cat.events.find((e) => e.slug === eventSlug);
     if (!eventConfig) return null;
-    return resolveEvent(cat.cloudinaryFolder, eventConfig.slug, eventConfig.name, eventConfig.date);
+    return resolveEvent(eventConfig);
   },
 
   async getEventImages(categorySlug: string, eventSlug: string): Promise<string[]> {
     const categories = await getCategories();
     const cat = categories.find((c) => c.slug === categorySlug);
     if (!cat) return [];
-    const { images } = await fetchFolderResources(`${cat.cloudinaryFolder}/${eventSlug}`);
-    return images;
+    const eventConfig = cat.events.find((e) => e.slug === eventSlug);
+    if (!eventConfig) return [];
+    return fetchFolderImages(eventConfig.folder);
   },
 };
 

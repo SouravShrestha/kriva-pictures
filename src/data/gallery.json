@@ -1,13 +1,34 @@
 [
   {
-    "slug": "mothers-grace",
-    "name": "Mother's Grace",
-    "cloudinaryFolder": "kp-gallery/Maternity",
+    "slug": "newborn",
+    "name": "Newborn",
+    "cloudinaryFolder": "kp-gallery/newborn",
+    "order": 0,
+    "events": []
+  },
+  {
+    "slug": "maternity",
+    "name": "Maternity",
+    "cloudinaryFolder": "kp-gallery/maternity",
+    "order": 1,
+    "events": []
+  },
+  {
+    "slug": "events",
+    "name": "Events",
+    "cloudinaryFolder": "kp-gallery/events",
+    "order": 2,
     "events": [
       {
-        "slug": "shailza",
-        "name": "Shailza's Glowing Journey",
-        "date": "30-07-2025"
+        "slug": "pabitra-and-sagar-s-wedding-reception",
+        "name": "Pabitra and Sagar's Wedding Reception",
+        "date": "26-07-2026",
+        "order": 0,
+        "folder": "kp-gallery/events/pabitra-and-sagar-s-wedding-reception",
+        "cover": {
+          "publicId": "test/kp-gallery/events/pabitra-and-sagar-s-wedding-reception/hpys4woqhtpbemf0dnpb",
+          "secureUrl": "https://res.cloudinary.com/dxzbodm5m/image/upload/v1786506276/test/kp-gallery/events/pabitra-and-sagar-s-wedding-reception/hpys4woqhtpbemf0dnpb.jpg"
+        }
       }
     ]
   }
